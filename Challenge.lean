@@ -11,7 +11,8 @@ public import Mathlib
 /-!
 # Prime-complete consecutive products and Brocard's equation
 
-Three conditional implications for Erdős Problem 398. Each hypothesis is an
+Three conditional implications for Erdős Problem 398 and one unconditional
+catalogue-membership theorem. Each hypothesis is an
 explicit argument. Neither finiteness nor exact closure of A141399 is claimed.
 The definitions are written out here for independent statement review.
 The deliberate proof holes in this statement-only module are not proofs.
@@ -32,7 +33,9 @@ end Brocard
 
 namespace OEIS
 
-/-- Positive starts of prime-complete consecutive products (OEIS A141399). -/
+/-- Positive starts of prime-complete consecutive products (OEIS A141399).
+OEIS requires consecutive prime divisors of `k(k+1)`; since this product is
+positive and even, that consecutive segment must start at 2. -/
 def A141399 : Set ℕ := {m | 0 < m ∧ Brocard.PairPrimeComplete m}
 
 /-- The 28 known terms, not asserted to be exhaustive. -/
@@ -61,6 +64,10 @@ theorem erdos_398_of_A141399_greatest (h : IsGreatest A141399 633555) :
 /-- If A141399 consists exactly of the 28 known terms, the only factorial indices satisfying Brocard's equation are 4, 5 and 7. -/
 theorem erdos_398_of_A141399_exact (h : A141399 = A141399Known) :
     {n : ℕ | ∃ x : ℕ, n.factorial + 1 = x ^ 2} = {4, 5, 7} := by
+  sorry
+
+/-- All 28 listed starts belong to A141399, without asserting exhaustiveness. -/
+theorem A141399Known_subset : A141399Known ⊆ A141399 := by
   sorry
 
 end PrimeComplete.Palomar
