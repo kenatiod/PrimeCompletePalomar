@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PrimeComplete.Palomar.brocard_finite_of_A141399_finite",
+    "PrimeComplete.Palomar.erdos_398_of_A141399_greatest",
+    "PrimeComplete.Palomar.erdos_398_of_A141399_exact"
+  ],
+  "definition_names": [
+    "PrimeComplete.IsPrimeComplete",
+    "PrimeComplete.Brocard.PairPrimeComplete",
+    "PrimeComplete.OEIS.A141399",
+    "PrimeComplete.OEIS.A141399Known"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,85 @@
+version: "v0.4"
+project:
+  name: "Prime-complete consecutive products and Brocard's equation"
+  description: >-
+    Three conditional results relating OEIS A141399 to Erdős Problem 398:
+    finiteness implies finiteness of Brocard indices; the specified greatest
+    term implies exact classification; and equality with the 28 known terms
+    implies the same classification. The prime-completeness definition and
+    prime support API are included.
+  authors: ["Ken Clements"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Ken Clements"]
+classification:
+  arxiv: ["math.NT", "math.LO"]
+  msc2020: ["11D61", "11A51", "03B35"]
+sources:
+  - title: "PrimeCompleteLean: conditional Brocard results"
+    authors: ["Ken Clements"]
+    type: formalization
+    id: "https://github.com/kenatiod/PrimeCompleteLean/tree/d767ce3c34d247ff9c262c59f6be8f0c1b90cf70"
+    relationship: adapts
+    note: "Self-contained module-system port of the previously verified conditional implications and supporting definitions."
+    license: "Apache-2.0"
+  - title: "OEIS A141399"
+    type: web entry
+    id: "https://oeis.org/A141399"
+    relationship: background
+    note: "Sequence definition and known terms; the conjectural terminal value is not assumed as a global axiom."
+  - title: "Erdős Problem 398 (Brocard–Ramanujan equation)"
+    type: web entry
+    id: "https://www.erdosproblems.com/398"
+    relationship: background
+    note: "The open problem motivates the conditional results."
+related_formalizations:
+  - id: "https://github.com/kenatiod/PrimeCompleteLean/tree/d767ce3c34d247ff9c262c59f6be8f0c1b90cf70"
+    relationship: adapts
+    note: "Original proof development on Lean 4.33.0-rc1; this repository contains the full relevant proofs, not a thin wrapper."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/398.lean"
+    relationship: other
+    note: "Related formal statement of the open problem; not a proof dependency."
+status:
+  scope: >-
+    The three advertised implications concern natural-number factorial indices.
+    No claim is made that A141399 is finite, that its greatest term is 633555,
+    or that Erdős 398 is unconditionally solved. No Pell or xyz assumptions
+    are required except the respective explicit A141399 hypotheses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: manual
+      models: []
+      tool_setup: "Human mathematical research, definitions, conjectures, proof review, and proposed finite-union proof."
+    - method: copilot
+      models: ["ChatGPT (OpenAI GPT-6.2 for the port; earlier model versions not comprehensively recorded)"]
+      framework: "ChatGPT"
+      tool_setup: "Human-directed iterative Lean proof development, GitHub Actions compiler feedback, axiom auditing and module-system port."
+  spend_usd: "not tracked"
+  notes: "Ken Clements directs the mathematical project; LLMs assist with mathematical exploration, Lean implementation, verification and documentation. The principal finite-union proof was proposed by Clements in the collaboration."
+fidelity:
+  divergences: "The statements are explicitly conditional, not an unconditional proof of Erdős 398. The port preserves the previously checked definitions, hypotheses and conclusions."
+review:
+  status: self-assessed
+  reviewers: ["Ken Clements"]
+  notes: "The original project passed compilation and transitive standard-axiom audits. The new port is subject to fresh Lean and Comparator verification; no independent editorial acceptance is asserted."
+alignment:
+  namespace: "PrimeComplete.Palomar"
+  statements:
+    - source: "If A141399 is finite, there are finitely many natural factorial indices satisfying Brocard's equation."
+      lean: "PrimeComplete.Palomar.brocard_finite_of_A141399_finite"
+      module: "Solution"
+      status: "adapted"
+      note: "Conditional implication, with the same hypothesis and conclusion as the original verified theorem."
+    - source: "If 633555 is the greatest term of A141399, the only factorial indices satisfying Brocard's equation are 4, 5 and 7."
+      lean: "PrimeComplete.Palomar.erdos_398_of_A141399_greatest"
+      module: "Solution"
+      status: "adapted"
+      note: "Conditional implication, with the same hypothesis and conclusion as the original verified theorem."
+    - source: "If A141399 consists exactly of the 28 known terms, the only factorial indices satisfying Brocard's equation are 4, 5 and 7."
+      lean: "PrimeComplete.Palomar.erdos_398_of_A141399_exact"
+      module: "Solution"
+      status: "adapted"
+      note: "Conditional implication, with the same hypothesis and conclusion as the original verified theorem."
+acknowledgements: "Lean and Mathlib contributors; OpenAI ChatGPT; OEIS and Erdős Problems maintainers; Palomar starter template contributors."
