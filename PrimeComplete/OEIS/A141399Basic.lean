@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Ken Clements. All rights reserved.
+Released under Apache 2.0 license as described in LICENSE.
+-/
 module
 
 public import PrimeComplete.Core.Brocard
@@ -7,7 +11,9 @@ public import PrimeComplete.Core.Brocard
 /-! Shared OEIS set, independent of both conjectures and production data. -/
 namespace PrimeComplete.OEIS
 
-/-- Positive starts whose consecutive product is prime-complete. -/
+/-- Positive starts whose consecutive product is prime-complete.
+The OEIS consecutive-prime formulation is equivalent because `m(m+1)`
+is even for every positive `m`, so its consecutive prime support starts at 2. -/
 def A141399 : Set ℕ := {m | 0 < m ∧ Brocard.PairPrimeComplete m}
 
 theorem A141399_nonempty : A141399.Nonempty := by

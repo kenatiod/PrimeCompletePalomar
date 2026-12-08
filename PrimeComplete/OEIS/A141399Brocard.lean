@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Ken Clements. All rights reserved.
+Released under Apache 2.0 license as described in LICENSE.
+-/
 module
 
 public import PrimeComplete.OEIS.A141399Basic
@@ -5,7 +9,7 @@ public import PrimeComplete.OEIS.A141399Basic
 @[expose] public section
 
 /-!
-# A141399 implies the Brocard–Ramanujan conjecture
+# Conditional implications from A141399 to Brocard's equation
 
 This module and its transitive project-local imports use only Mathlib.
 Neither the terminal bound nor the exact catalogue is asserted unconditionally.
@@ -51,7 +55,9 @@ theorem erdos_398_of_A141399_exact (h : A141399 = A141399Known) :
   erdos_398_of_A141399_greatest (h.symm ▸ A141399Known_greatest)
 
 /-- Finiteness of A141399, without a specified terminal term, suffices
-for finiteness of the natural-number solutions of Brocard's equation. -/
+for finiteness of the natural-number solutions of Brocard's equation.
+The finite-union Lean proof was drafted by Claude Opus 5.5 (Anthropic)
+and supplied by Ken Clements, with minor edits during integration. -/
 theorem brocard_finite_of_A141399_finite (h : A141399.Finite) :
     {n : ℕ | ∃ x : ℕ, n.factorial + 1 = x ^ 2}.Finite := by
   refine ((Set.finite_Iio 4).union
@@ -70,5 +76,310 @@ theorem brocard_finite_of_A141399_finite (h : A141399.Finite) :
     · exact hpc
     · show n ≤ 4 * (k * (k + 1))
       rw [← hk]; exact Nat.self_le_factorial n
+
+/-- The primes at most 19 are exactly the eight listed small primes. -/
+private theorem prime_le_nineteen {p : ℕ} (hp : p.Prime) (h : p ≤ 19) :
+    p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 := by
+  interval_cases p <;> norm_num at *
+
+/-- Every listed term is prime-complete. Each explicit factorization is
+checked by ordinary kernel-verified arithmetic, followed by a prime-support
+argument using the complete list of primes at most 19. No absence of other
+terms is claimed. -/
+theorem A141399Known_subset : A141399Known ⊆ A141399 := by
+  intro k hk
+  simp only [A141399Known, Set.mem_insert_iff, Set.mem_singleton_iff] at hk
+  rcases hk with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 2, by norm_num, ?_⟩
+    intro p hp
+    rw [show (1 : ℕ) * (1 + 1) = 2 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 3, by norm_num, ?_⟩
+    intro p hp
+    rw [show (2 : ℕ) * (2 + 1) = 2 * 3 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 3, by norm_num, ?_⟩
+    intro p hp
+    rw [show (3 : ℕ) * (3 + 1) = 2 * 2 * 3 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 5, by norm_num, ?_⟩
+    intro p hp
+    rw [show (5 : ℕ) * (5 + 1) = 2 * 3 * 5 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 3, by norm_num, ?_⟩
+    intro p hp
+    rw [show (8 : ℕ) * (8 + 1) = 2 * 2 * 2 * 3 * 3 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 5, by norm_num, ?_⟩
+    intro p hp
+    rw [show (9 : ℕ) * (9 + 1) = 2 * 3 * 3 * 5 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 7, by norm_num, ?_⟩
+    intro p hp
+    rw [show (14 : ℕ) * (14 + 1) = 2 * 3 * 5 * 7 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 5, by norm_num, ?_⟩
+    intro p hp
+    rw [show (15 : ℕ) * (15 + 1) = 2 * 2 * 2 * 2 * 3 * 5 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 7, by norm_num, ?_⟩
+    intro p hp
+    rw [show (20 : ℕ) * (20 + 1) = 2 * 2 * 3 * 5 * 7 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 5, by norm_num, ?_⟩
+    intro p hp
+    rw [show (24 : ℕ) * (24 + 1) = 2 * 2 * 2 * 3 * 5 * 5 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 7, by norm_num, ?_⟩
+    intro p hp
+    rw [show (35 : ℕ) * (35 + 1) = 2 * 2 * 3 * 3 * 5 * 7 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 5, by norm_num, ?_⟩
+    intro p hp
+    rw [show (80 : ℕ) * (80 + 1) = 2 * 2 * 2 * 2 * 3 * 3 * 3 * 3 * 5 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 7, by norm_num, ?_⟩
+    intro p hp
+    rw [show (125 : ℕ) * (125 + 1) = 2 * 3 * 3 * 5 * 5 * 5 * 7 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 7, by norm_num, ?_⟩
+    intro p hp
+    rw [show (224 : ℕ) * (224 + 1) = 2 * 2 * 2 * 2 * 2 * 3 * 3 * 5 * 5 * 7 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 11, by norm_num, ?_⟩
+    intro p hp
+    rw [show (384 : ℕ) * (384 + 1) = 2 * 2 * 2 * 2 * 2 * 2 * 2 * 3 * 5 * 7 * 11 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 11)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 11, by norm_num, ?_⟩
+    intro p hp
+    rw [show (440 : ℕ) * (440 + 1) = 2 * 2 * 2 * 3 * 3 * 5 * 7 * 7 * 11 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 11)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 11, by norm_num, ?_⟩
+    intro p hp
+    rw [show (539 : ℕ) * (539 + 1) = 2 * 2 * 3 * 3 * 3 * 5 * 7 * 7 * 11 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 11)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 17, by norm_num, ?_⟩
+    intro p hp
+    rw [show (714 : ℕ) * (714 + 1) = 2 * 3 * 5 * 7 * 11 * 13 * 17 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 11),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 13),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 17)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 13, by norm_num, ?_⟩
+    intro p hp
+    rw [show (1715 : ℕ) * (1715 + 1) = 2 * 2 * 3 * 5 * 7 * 7 * 7 * 11 * 13 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 11),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 13)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 13, by norm_num, ?_⟩
+    intro p hp
+    rw [show (2079 : ℕ) * (2079 + 1) = 2 * 2 * 2 * 2 * 2 * 3 * 3 * 3 * 5 * 7 * 11 * 13 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 11),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 13)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 7, by norm_num, ?_⟩
+    intro p hp
+    rw [show (2400 : ℕ) * (2400 + 1) = 2 * 2 * 2 * 2 * 2 * 3 * 5 * 5 * 7 * 7 * 7 * 7 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 11, by norm_num, ?_⟩
+    intro p hp
+    rw [show (3024 : ℕ) * (3024 + 1) = 2 * 2 * 2 * 2 * 3 * 3 * 3 * 5 * 5 * 7 * 11 * 11 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 11)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 7, by norm_num, ?_⟩
+    intro p hp
+    rw [show (4374 : ℕ) * (4374 + 1) = 2 * 3 * 3 * 3 * 3 * 3 * 3 * 3 * 5 * 5 * 5 * 5 * 7 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 11, by norm_num, ?_⟩
+    intro p hp
+    rw [show (9800 : ℕ) * (9800 + 1) = 2 * 2 * 2 * 3 * 3 * 3 * 3 * 5 * 5 * 7 * 7 * 11 * 11 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 11)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 17, by norm_num, ?_⟩
+    intro p hp
+    rw [show (12375 : ℕ) * (12375 + 1) = 2 * 2 * 2 * 3 * 3 * 5 * 5 * 5 * 7 * 11 * 13 * 17 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 11),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 13),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 17)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 13, by norm_num, ?_⟩
+    intro p hp
+    rw [show (123200 : ℕ) * (123200 + 1) = 2 * 2 * 2 * 2 * 2 * 2 * 3 * 3 * 3 * 3 * 3 * 3 * 5 * 5 * 7 * 11 * 13 * 13 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 11),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 13)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 17, by norm_num, ?_⟩
+    intro p hp
+    rw [show (194480 : ℕ) * (194480 + 1) = 2 * 2 * 2 * 2 * 3 * 3 * 3 * 3 * 5 * 7 * 7 * 7 * 7 * 11 * 13 * 17 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 11),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 13),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 17)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+  · refine mem_A141399_iff.mpr ⟨by norm_num, 19, by norm_num, ?_⟩
+    intro p hp
+    rw [show (633555 : ℕ) * (633555 + 1) = 2 * 2 * 3 * 3 * 3 * 5 * 7 * 11 * 11 * 11 * 13 * 17 * 19 * 19 by norm_num]
+    simp only [hp.dvd_mul, Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 2),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 3),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 5),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 7),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 11),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 13),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 17),
+      Nat.prime_dvd_prime_iff_eq hp (by norm_num : Nat.Prime 19)]
+    have hs : p ≤ 19 → p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 19 :=
+      fun h => prime_le_nineteen hp h
+    omega
+
 
 end PrimeComplete.OEIS

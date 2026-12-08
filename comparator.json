@@ -4,7 +4,8 @@
   "theorem_names": [
     "PrimeComplete.Palomar.brocard_finite_of_A141399_finite",
     "PrimeComplete.Palomar.erdos_398_of_A141399_greatest",
-    "PrimeComplete.Palomar.erdos_398_of_A141399_exact"
+    "PrimeComplete.Palomar.erdos_398_of_A141399_exact",
+    "PrimeComplete.Palomar.A141399Known_subset"
   ],
   "definition_names": [
     "PrimeComplete.IsPrimeComplete",
