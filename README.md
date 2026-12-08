@@ -48,9 +48,14 @@ The package makes four claims, compared independently against Challenge.lean:
 
 These implications provide a precise route from an OEIS conjecture to
 Erdős Problem 398, distinguishing mere finiteness from exact classification.
-The inclusion theorem does not establish that there are no additional
-terms below 633555. Establishing equivalence of the two closure hypotheses
-also requires exhaustiveness up to that bound, which is not proved here.
+The inclusion theorem alone does not establish exhaustiveness below the
+bound. However, an independent exact-integer sieve checks every start
+from 1 through 633555 inclusive and recovers exactly the 28 listed terms.
+Run `python3 scripts/check-catalogue.py` to reproduce this unconditional
+finite computation. It is a separate computational check, not a
+Comparator-verified Lean theorem or a premise of the three implications.
+Together with that finite classification, the greatest-term and exact-set
+hypotheses are mathematically equivalent.
 
 ## Evidence for the conjectures, and limits
 
@@ -60,7 +65,18 @@ computational evidence, not reproduced or assumed in these proofs.
 The parent PrimeCompleteLean repository includes a Lean-verified
 bound for orders through 13 and conditional finiteness results based on
 the x1z/xyz hypotheses. None of that machinery is imported here.
-The three implications have only their stated A141399 hypotheses.
+For order r, prime-completeness requires every one of the first r primes
+to occur with positive exponent. Thus the product k(k+1) is divisible
+by the r-th primorial P_r, so k(k+1) >= P_r. In the parent project's
+notation, A118478(r) is the least positive start with P_r dividing the
+product and A002072(r) is the greatest p_r-smooth consecutive start.
+The strict inequality A118478(r) > A002072(r) excludes every
+prime-complete pair of order r. If all orders through R have been
+excluded or classified within the known catalogue, any additional term
+must have order greater than R and product at least P_(R+1). These
+order-by-order bounds are research context, not additional formal
+claims of this package. The three implications have only their stated
+A141399 hypotheses.
 The unconditional Brocard problem and the termination of A141399 remain open.
 
 For historical background on conditional finiteness, see Marius Overholt,
@@ -72,10 +88,13 @@ a claim to originate that reduction or to resolve Brocard's equation.
 
 ## Provenance and review
 
-Clements developed the prime-completeness research program, identified
-the finiteness implication, and directs the project. ChatGPT and Claude
-have assisted over several months with mathematical exploration and Lean
-formalization. Claude Opus 5.5 drafted the finite-union Lean proof of
+The prime-completeness research program, definitions, conjectures and
+principal mathematical ideas originated predominantly with Ken Clements,
+who directs the project and identified the finiteness implication.
+ChatGPT and Claude have been essential collaborators over several months:
+at Clements's direction they develop formalizations, computational
+algorithms and code, construct proofs, seek refutations and test the
+mathematical ideas, and assist with verification and exposition. Claude Opus 5.5 drafted the finite-union Lean proof of
 `brocard_finite_of_A141399_finite`, which Clements supplied to ChatGPT for
 integration with minor edits. ChatGPT prepared the module-system port and
 the standalone known-term membership proof. The initial Palomar metadata
@@ -109,6 +128,7 @@ On Linux with elan, Python 3, and bubblewrap installed:
 lake exe cache get
 lake build
 python3 scripts/check-lean-sources.py
+python3 scripts/check-catalogue.py
 ruby scripts/validate-formalization.rb
 bash scripts/verify-comparator.sh
 ```

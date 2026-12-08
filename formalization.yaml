@@ -47,7 +47,7 @@ status:
   scope: >-
     Three conditional implications concern natural-number factorial indices.
     The fourth theorem unconditionally establishes membership of the 28
-    listed starts in A141399, not their exhaustiveness. No claim is made
+    listed starts in A141399, not their exhaustiveness in Lean. A separate reproducible exact-integer sieve checks exhaustiveness through 633555; it is not a premise of the formal proofs. No claim is made
     that A141399 is finite, that its greatest term is 633555, or that Erdős
     398 is unconditionally solved. No Pell certificates, Størmer theorem,
     or xyz/x1z hypotheses are used; the only conjectural hypotheses are
@@ -59,7 +59,7 @@ automation:
   methods:
     - method: manual
       models: []
-      tool_setup: "Human mathematical research, definitions, conjectures, direction of proof development, and proof review."
+      tool_setup: "Originator of the research program, definitions, conjectures and predominant mathematical ideas; directs formalization, proof and refutation investigations, computational experiments, and human review."
     - method: copilot
       models: ["ChatGPT (OpenAI GPT-6.2 for the port; earlier model versions not comprehensively recorded)"]
       framework: "ChatGPT"
@@ -69,13 +69,13 @@ automation:
       framework: "Claude"
       tool_setup: "Mathematical and formalization assistance over preceding months; drafted the finite-union Lean proof of brocard_finite_of_A141399_finite, adopted with minor edits; independent source and metadata review of the initial Palomar package."
   spend_usd: "not tracked"
-  notes: "Ken Clements directs the mathematical project and identified the A141399-finiteness implication. Claude drafted its finite-union Lean proof; ChatGPT integrated it, prepared the module-system port and developed the explicit known-term membership proof in response to Claude's review. Both LLMs have assisted with mathematical exploration and formalization. The original provenance description incorrectly attributed the finite-union proof to Clements; that attribution is corrected here."
+  notes: "Ken Clements originated the research program, definitions, conjectures and predominant mathematical ideas, and identified the A141399-finiteness implication. At his direction, ChatGPT and Claude have been essential collaborators in producing formalizations, algorithms and code, constructing proofs, seeking refutations, and testing the mathematical ideas. Claude drafted its finite-union Lean proof; ChatGPT integrated it, prepared the module-system port and developed the explicit known-term membership proof in response to Claude's review. Both LLMs have assisted with mathematical exploration and formalization. The original provenance description incorrectly attributed the finite-union proof to Clements; that attribution is corrected here."
 fidelity:
-  divergences: "The three Brocard statements are explicitly conditional, not an unconditional proof of Erdős 398. The definitions, hypotheses and conclusions of the previous proofs are preserved. The fourth theorem proves inclusion, not equality. OEIS consecutive-prime support agrees with initial prime support since every positive consecutive product is even."
+  divergences: "The three Brocard statements are explicitly conditional, not an unconditional proof of Erdős 398. The definitions, hypotheses and conclusions of the previous proofs are preserved. The fourth theorem proves inclusion, not equality; a separate Python computation establishes finite-range exhaustiveness through 633555, outside the Lean proof surface. OEIS consecutive-prime support agrees with initial prime support since every positive consecutive product is even."
 review:
   status: self-assessed
   reviewers: ["Ken Clements (final author review pending)", "Claude Opus 5.5 (AI-assisted independent source review of initial snapshot)"]
-  notes: "The original project and initial Palomar snapshot passed mechanical verification. Claude reviewed the initial package source and metadata without independently running Lean or Comparator, found no mathematical or formal errors, and recommended provenance, exposition and catalogue-membership improvements. This revised snapshot requires fresh mechanical verification and final human review. No independent editorial acceptance is asserted."
+  notes: "The original project and initial Palomar snapshot passed mechanical verification. Claude reviewed the initial package source and metadata without independently running Lean or Comparator, found no mathematical or formal errors, and recommended provenance, exposition and catalogue-membership improvements. The four-theorem revision passed Lean and Comparator, including both independent kernels (CI run 48177466016). Final human review and verification of the final snapshot remain pending. No independent editorial acceptance is asserted."
 alignment:
   namespace: "PrimeComplete.Palomar"
   statements:
