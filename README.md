@@ -55,7 +55,12 @@ Run `python3 scripts/check-catalogue.py` to reproduce this unconditional
 finite computation. It is a separate computational check, not a
 Comparator-verified Lean theorem or a premise of the three implications.
 Together with that finite classification, the greatest-term and exact-set
-hypotheses are mathematically equivalent.
+hypotheses are mathematically equivalent. The parent repository also has
+[`Track0.finite_pair_catalogue`](https://github.com/kenatiod/PrimeCompleteLean/blob/d767ce3c34d247ff9c262c59f6be8f0c1b90cf70/PrimeComplete/Track0/Catalogue.lean),
+a Lean-checked exhaustive finite classification using `native_decide`.
+It is deliberately not imported into this standard-axioms-only package;
+the Python audit is a separate reproducibility check, not a substitute
+for a kernel-only exhaustiveness theorem.
 
 ## Evidence for the conjectures, and limits
 
@@ -94,7 +99,8 @@ who directs the project and identified the finiteness implication.
 ChatGPT and Claude have been essential collaborators over several months:
 at Clements's direction they develop formalizations, computational
 algorithms and code, construct proofs, seek refutations and test the
-mathematical ideas, and assist with verification and exposition. Claude Opus 5.5 drafted the finite-union Lean proof of
+mathematical ideas, and assist with verification and exposition.
+Claude Opus 5.5 drafted the finite-union Lean proof of
 `brocard_finite_of_A141399_finite`, which Clements supplied to ChatGPT for
 integration with minor edits. ChatGPT prepared the module-system port and
 the standalone known-term membership proof. The initial Palomar metadata
@@ -104,8 +110,12 @@ corrects the record.
 Claude Opus 5.5 reviewed every file of the initial standalone package,
 reported no mathematical or formal errors, and identified metadata and
 exposition improvements, including the unconditional membership theorem.
-That review did not independently execute Lean or Comparator. Mechanical
-verification is performed by CI. Final human author review, including an
+In a second review of commit `a3e489d`, Claude confirmed the attribution,
+all 28 explicit factorizations, the membership theorem and the correctness
+of the finite catalogue script, which Claude reports running successfully.
+Claude contributed a proof, so these are AI-assisted source reviews, not
+independent referee reports. Neither review executed Lean or Comparator.
+Mechanical verification is performed by CI. Final human author review, including an
 examination of the mathematics and the fidelity of the formal statements,
 is required before submission; no editorial acceptance is claimed.
 
