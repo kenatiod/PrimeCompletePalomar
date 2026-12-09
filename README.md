@@ -119,9 +119,17 @@ The author reviewed the mathematical source, verification configuration,
 metadata and catalogue script in snapshot `f2b834d4`, and reports successful
 local catalogue checking, Lean building and Comparator verification on a
 separate Linux machine. That snapshot also passed GitHub CI (run 48181773822).
-Subsequent changes are editorial only. Final author examination of the
-mathematics and verification claims, and CI on the final submission snapshot,
-remain required before submission; no editorial acceptance is claimed.
+The subsequent editorial revision `d4a3914` also passed GitHub CI
+(run 48326774594). Clements completed an AI-assisted author examination
+with ChatGPT on December 9, 2026, covering the mathematical definitions,
+Brocard reduction, finiteness and exact-classification implications,
+catalogue membership versus exhaustiveness, statement and kernel checks,
+axiomatic dependencies, mathematical contribution and authorship.
+He supplied an alternative finiteness argument using a greatest-element
+bound and resolved the points raised in follow-up questions. This is an
+author self-assessment with AI assistance, not independent peer review
+or accreditation. Final-snapshot CI and explicit maintainer authorization
+are required before submission; no editorial acceptance is claimed.
 
 ## Statement and proof surface
 
