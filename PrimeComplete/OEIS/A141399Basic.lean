@@ -13,7 +13,7 @@ namespace PrimeComplete.OEIS
 
 /-- Positive starts whose consecutive product is prime-complete.
 The OEIS consecutive-prime formulation is equivalent because `m(m+1)`
-is even for every positive `m`, so its consecutive prime support starts at 2. -/
+is even for every positive `m`, so its consecutive prime support begins at 2. -/
 def A141399 : Set ℕ := {m | 0 < m ∧ Brocard.PairPrimeComplete m}
 
 theorem A141399_nonempty : A141399.Nonempty := by

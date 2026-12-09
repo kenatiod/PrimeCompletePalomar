@@ -11,14 +11,14 @@ initial segment of the primes. Neither 0 nor 1 qualifies. A141399 is the set
 of positive k for which k(k+1) is prime-complete. This agrees with the
 [OEIS definition](https://oeis.org/A141399): the prime divisors of a positive
 consecutive product include 2, so a consecutive segment of prime divisors
-must start at 2. Its 28 known terms end at 633555. We prove their
+must begin at 2. Its 28 known terms end at 633555. We prove their
 membership in the sequence, but do **not** assert they exhaust the set.
 
 For n >= 4, n!+1=x^2 forces x odd, so x=2k+1 and n!=4k(k+1).
 The product k(k+1) is already even, and multiplication by 4 adds no prime
 divisor. Consequently the factorial and consecutive product have the same
 prime support, which is a nonempty initial segment of the primes.
-The start k is positive. Since n <= n!, each solution index belongs to
+The lesser of the two consecutive integers, k, is called the *start* of the pair and is necessarily positive. Since n <= n!, each solution index belongs to
 a finite interval with upper endpoint 4k(k+1). Finiteness of A141399
 therefore implies finiteness of the solution indices. The remaining
 indices below 4 are a finite set.
@@ -115,9 +115,13 @@ all 28 explicit factorizations, the membership theorem and the correctness
 of the finite catalogue script, which Claude reports running successfully.
 Claude contributed a proof, so these are AI-assisted source reviews, not
 independent referee reports. Neither review executed Lean or Comparator.
-Mechanical verification is performed by CI. Final human author review, including an
-examination of the mathematics and the fidelity of the formal statements,
-is required before submission; no editorial acceptance is claimed.
+The author reviewed the mathematical source, verification configuration,
+metadata and catalogue script in snapshot `f2b834d4`, and reports successful
+local catalogue checking, Lean building and Comparator verification on a
+separate Linux machine. That snapshot also passed GitHub CI (run 48181773822).
+Subsequent changes are editorial only. Final author examination of the
+mathematics and verification claims, and CI on the final submission snapshot,
+remain required before submission; no editorial acceptance is claimed.
 
 ## Statement and proof surface
 

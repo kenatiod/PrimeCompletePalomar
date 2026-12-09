@@ -35,7 +35,7 @@ namespace OEIS
 
 /-- Positive starts of prime-complete consecutive products (OEIS A141399).
 OEIS requires consecutive prime divisors of `k(k+1)`; since this product is
-positive and even, that consecutive segment must start at 2. -/
+positive and even, that consecutive segment must begin at 2. -/
 def A141399 : Set ℕ := {m | 0 < m ∧ Brocard.PairPrimeComplete m}
 
 /-- The 28 known terms, not asserted to be exhaustive. -/
